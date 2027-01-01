@@ -15,10 +15,11 @@ Create a multi-container application that consists of a simple Python Flask web 
 
 2. **Redis Database**:
    - Use Redis as a key-value store to keep track of the visit count.
+   - Use the [official Redis image](https://hub.docker.com/_/redis). You do not need to write a Dockerfile for it.
 
-3. **Dockerize Both Services**:
-   - Create Dockerfiles for both the Flask app and Redis.
-   - Use Docker Compose to manage the multi-container application.
+3. **Dockerize the Application**:
+   - Write a Dockerfile for the Flask app.
+   - Use Docker Compose to run the Flask app and Redis together.
 
 ## Test the Application
 
@@ -32,6 +33,7 @@ Navigate to `http://localhost:5000/count` to see the visit count increment each 
 
 ## Bonus
 
+- Custom Redis Image: Write your own Dockerfile for Redis instead of using the official image directly.
 - Persistent Storage for Redis: Configure Redis to use a volume to persist its data.
 - Environment Variables: Modify the Flask application to read Redis connection details from environment variables and update the docker-compose.yml accordingly.
 - Scaling the Application: Scale the Flask service to run multiple instances and load balance between them using Docker Compose.
